@@ -89,16 +89,20 @@ print(f"4.) {len(negative_debt_to_equity)} negative Debt To Equity rows identifi
 #  with logic to address division by zero when revenue is zero
 # ===================================================================.
 
-zero_revenue_mask = df['Total Revenue'] == 0
-
-dti_values = np.where(
-    zero_revenue_mask,
+debt_to_income_calc = np.where(
+# IF 
+    # NOTE: Flowchart and Pseudocode submitted in Task 1 conflict 
+    #       with use of == and <=. I used == here as the intention is to
+    #       prevent divide by zero errors
+    df['Total Revenue'] == 0,
+# THEN
     np.nan,
+# ELSE
     df['Total Long-term Debt'] / df['Total Revenue'])
 
-debt_to_income = pd.DataFrame({'Debt to Income': dti_values})
+debt_to_income = pd.DataFrame({'Debt to Income': debt_to_income_calc})
 
-print(f'5.) {int(zero_revenue_mask.sum())} rows identified with zero Total Revenue and assigned nan')
+print(f"5.) {int((df['Total Revenue'] == 0).sum())} rows identified with zero Total Revenue and assigned nan")
 
 # =================================================================.
 # 6. Combine the debt-to-income ratio results 
